@@ -26,7 +26,7 @@ export default function Footer() {
               <a
                 href={portfolioData.personal.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 aria-label="GitHub"
                 className="ink-outline-pill w-9 h-9 rounded-full flex items-center justify-center"
               >
@@ -35,7 +35,7 @@ export default function Footer() {
               <a
                 href={portfolioData.personal.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 aria-label="LinkedIn"
                 className="ink-outline-pill w-9 h-9 rounded-full flex items-center justify-center"
               >

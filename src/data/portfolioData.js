@@ -10,8 +10,8 @@ export const portfolioData = {
     institutionalEmail: "26beedt005@student.rru.ac.in",
     phone: "+91 94246 30318",
     github: "https://github.com/abhi23gaur07",
-    linkedin: "https://www.linkedin.com/in/abhishek-gaur-855a3b388/?isSelfProfile=true",
-    avatar: "/profile.jpg",
+    linkedin: "https://www.linkedin.com/in/abhishek-gaur-855a3b388",
+    avatar: "/abhishek-gaur.jpg",
     resumeUrl: "/Abhishek_Gaur_Resume.pdf",
     bio: "Full Stack & Embedded IoT Developer bridging physical hardware and web applications. Experienced in developing responsive, real-time dashboards and interfacing microcontrollers with scalable cloud backends using modern JavaScript, C/C++, and IoT protocols. Committed to building robust, data-driven connected products that deliver measurable real-world impact.",
     quote: "Be a living electronic circuit: Practice resistance where needed, like a Resistor. Preserve energy where needed, like a Capacitor. Direct energy where needed, like a Diode. And above all, be driven by a purpose, like an Integrated Circuit.",
@@ -501,7 +501,7 @@ export const portfolioData = {
     heading: "Let's Build Something Impactful Together",
     subheading: "Whether you want to discuss electronics engineering, collaborate on defence technology and IoT hardware, or explore opportunities — my inbox is always open.",
     email: "gaurabhishek2309@gmail.com",
-    linkedin: "https://www.linkedin.com/in/abhishek-gaur-855a3b388/?isSelfProfile=true",
+    linkedin: "https://www.linkedin.com/in/abhishek-gaur-855a3b388",
     github: "https://github.com/abhi23gaur07",
     location: "Rashtriya Raksha University, Gandhinagar, Gujarat, India"
   }

@@ -228,7 +228,7 @@ export default function Hero({ mode = 'light' }) {
               <a
                 href={personal.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="ink-outline-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-[0.14em]"
                 title="GitHub Profile"
               >
@@ -239,7 +239,7 @@ export default function Hero({ mode = 'light' }) {
               <a
                 href={personal.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="ink-outline-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-[0.14em]"
                 title="LinkedIn Profile"
               >
@@ -293,13 +293,32 @@ export default function Hero({ mode = 'light' }) {
               <span className="font-hand text-xl text-[var(--brass)]">quick read</span>
             </div>
 
-            {/* Punchy Recruiter Headline */}
-            <h2 className="font-editorial text-3xl sm:text-[2.15rem] font-bold leading-[1.06] text-[var(--ink)] mb-3">
-              Abhishek Gaur{' '}
-              <span className="font-script font-normal text-[var(--royal-blue)] text-[1.22em] inline-block">
-                builds what matters.
-              </span>
-            </h2>
+            {/* Punchy Recruiter Headline + SEO-Optimized Portrait Medallion */}
+            <div className="flex items-center gap-4 mb-3.5">
+              <div className="relative shrink-0">
+                <img
+                  src="/abhishek-gaur.jpg"
+                  alt="Abhishek Gaur - Electronics Engineer"
+                  title="Abhishek Gaur - Electronics Engineer"
+                  width="76"
+                  height="76"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="w-[72px] h-[72px] sm:w-[78px] sm:h-[78px] rounded-full object-cover object-[58%_22%] border-2 border-[var(--brass)]/75 shadow-md ring-2 ring-[var(--paper)]"
+                />
+                <span
+                  className="w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[var(--surface)] absolute bottom-0.5 right-0.5"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <h2 className="font-editorial text-[1.85rem] sm:text-[2.1rem] font-bold leading-[1.04] text-[var(--ink)]">
+                Abhishek Gaur{' '}
+                <span className="font-script font-normal text-[var(--royal-blue)] text-[1.18em] block leading-[0.95] mt-0.5">
+                  builds what matters.
+                </span>
+              </h2>
+            </div>
 
             <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed mb-5">
               An <strong className="text-[var(--ink)]">Electronics Engineering</strong> student (<strong className="text-[var(--ink)]">Defence Technology</strong>) who turns raw silicon and sensor signals into living, intelligent products — uniting bare-metal firmware, offline Edge AI, and modern full-stack dashboards to solve high-stakes, real-world problems.

@@ -228,7 +228,7 @@ export default function Contact({ mode = 'light' }) {
             <a
               href={personal.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="paper-card rounded-2xl p-5 flex items-center justify-between group"
             >
               <div className="flex items-center gap-3.5">
@@ -250,7 +250,7 @@ export default function Contact({ mode = 'light' }) {
             <a
               href={personal.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="paper-card rounded-2xl p-5 flex items-center justify-between group"
             >
               <div className="flex items-center gap-3.5">

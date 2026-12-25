@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://my-portfolio-sigma-two-65.vercel.app/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://my-portfolio-sigma-two-65.vercel.app/abhishek-gaur.jpg</image:loc>
+      <image:title>Abhishek Gaur - Electronics Engineer</image:title>
+      <image:caption>Abhishek Gaur, B.Tech Electronics Engineering (Defence Technology) at Rashtriya Raksha University (RRU), Gandhinagar</image:caption>
+    </image:image>
+  </url>
+</urlset>
