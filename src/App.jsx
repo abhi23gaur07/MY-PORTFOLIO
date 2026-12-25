@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import Preloader from './components/Preloader';
-import PullCord from './components/PullCord';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutMe from './components/AboutMe';
+import HowITurnIdeas from './components/HowITurnIdeas';
 import DoorsSection from './components/DoorsSection';
 import StoryTimeline from './components/StoryTimeline';
-import HowITurnIdeas from './components/HowITurnIdeas';
 import Achievements from './components/Achievements';
 import Leadership from './components/Leadership';
 import Skills from './components/Skills';
@@ -17,95 +16,82 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [mode, setMode] = useState('dark');
+  // Default to Signature Royal Archival Paper ('light') matching the Royal Pen aesthetic
+  const [mode, setMode] = useState(() => {
+    try {
+      return localStorage.getItem('abhishek-royal-theme') || 'light';
+    } catch {
+      return 'light';
+    }
+  });
 
   useEffect(() => {
-    // Default to 3D cinematic dark theme matching the reference mockup
-    const saved = localStorage.getItem('abhishek-cinematic-theme') || 'dark';
-    setMode(saved);
-    if (saved === 'dark') {
-      document.documentElement.dataset.mode = 'dark';
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
+    const root = document.documentElement;
+    root.dataset.mode = mode;
+    if (mode === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('light');
     } else {
-      document.documentElement.dataset.mode = 'light';
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
+      root.classList.remove('dark');
+      root.classList.add('light');
     }
-  }, []);
+    try {
+      localStorage.setItem('abhishek-royal-theme', mode);
+    } catch {}
+  }, [mode]);
 
   const handleToggleMode = () => {
-    setMode((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      if (next === 'dark') {
-        document.documentElement.dataset.mode = 'dark';
-        document.documentElement.classList.add('dark');
-        document.documentElement.classList.remove('light');
-      } else {
-        document.documentElement.dataset.mode = 'light';
-        document.documentElement.classList.remove('dark');
-        document.documentElement.classList.add('light');
-      }
-      localStorage.setItem('abhishek-cinematic-theme', next);
-      localStorage.setItem('abhishek-theme-mode', next);
-      return next;
-    });
+    setMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   return (
-    <div className={`min-h-screen relative selection:bg-cyan-500 selection:text-slate-950 transition-colors duration-500 ${
-      mode === 'dark' ? 'bg-[#06080d] text-slate-100' : 'bg-[#f4f7fb] text-slate-900'
-    }`}>
-      
-      {/* 2D Canvas Ribbon Trail Custom Cursor */}
+    <div className="min-h-screen relative transition-colors duration-300 bg-[var(--paper)] text-[var(--ink)]">
+      {/* Delicate Royal Ink Nib Cursor Trail */}
       <CustomCursor />
 
-      {/* Verlet Physics Ceiling Pull-Cord Light Switch (Top Right) */}
-      <PullCord mode={mode} onToggle={handleToggleMode} />
-
-      {/* Top Reading Progress Bar */}
+      {/* Top Royal Blue-to-Gold Ink Progress Hairline */}
       <ScrollProgressBar />
 
-      {/* Preloader Splash Screen */}
+      {/* Archival Fountain-Pen Writing Preloader */}
       <Preloader />
 
-      {/* Sticky Navigation Header matching cinematic reference */}
+      {/* Minimal Royal Editorial Navbar */}
       <Navbar mode={mode} onToggleMode={handleToggleMode} />
 
-      {/* Main Content Sections */}
+      {/* Main Content Flow (Matches the narrative rhythm of the Royal Pen Portfolio reel) */}
       <main className="relative z-10">
-        {/* Editorial Hero with 3D WebGL Model in Center */}
+        {/* Folio 00: Calligraphic "portfolio" written live + Interactive 3D Royal Fountain Pen */}
         <Hero mode={mode} />
 
-        {/* Dedicated About Me Section (Followed immediately on scroll) */}
+        {/* Folio 01: "part hardware, fully caffeinated." + Living Electronic Circuit Manifesto */}
         <AboutMe mode={mode} />
 
-        {/* The Signature 3D Doors Hallway ("Magic happens behind the doors") */}
+        {/* Folio 02: "Talk, sketch, build, launch." — Scroll-drawn curved ink path with gliding pen */}
+        <HowITurnIdeas mode={mode} />
+
+        {/* Folio 03: "Things I've made." — Pinned washi-taped project cards + Exhibition modals */}
         <DoorsSection />
 
-        {/* "Let's go back in time" Mechanical Story Timeline */}
+        {/* Folio 04: "Let's go back in time." — Archival Ledger Chronology */}
         <StoryTimeline />
 
-        {/* Achievements & Hackathons (SIH #1 Hardware & #8 Overall) */}
+        {/* Folio 05: Achievements & Royal Gold Wax Seal SIH #1 Hardware Win */}
         <Achievements />
 
-        {/* How I Turn Ideas Into Reality (Engineering Methodology & Workflow) */}
-        <HowITurnIdeas />
-
-        {/* Leadership & Technical Engagement (Lead & Head Roles) */}
+        {/* Folio 06: Leadership & Technical Direction */}
         <Leadership />
 
-        {/* Professional & Technical Skills Matrix */}
+        {/* Folio 07: Tools of the Trade (Skills Matrix) */}
         <Skills />
 
-        {/* Certifications & Workshops (Quantum Computing & Embedded Credentials) */}
+        {/* Folio 08: Certifications & Workshops */}
         <Certifications />
 
-        {/* Contact Information & Inspiring Quote */}
-        <Contact />
+        {/* Folio 09: "Let's make something people remember." — Pen flourish + Contact Letter */}
+        <Contact mode={mode} />
       </main>
 
-      {/* Editorial Luxury Footer */}
+      {/* Ruled Editorial Footer */}
       <Footer />
     </div>
   );

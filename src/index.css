@@ -4,76 +4,229 @@
 
 @layer base {
   :root {
-    --background: #f0f7ff;
-    --foreground: #0f172a;
-    --surface: #ffffff;
-    --line: #e2e8f0;
+    --paper: #f6f3ec;
+    --paper-soft: #faf8f3;
+    --paper-deep: #ede8dc;
+    --surface: #fcfbf7;
+    --ink: #18181d;
+    --ink-muted: #585560;
+    --ink-faint: #8c877c;
+    --royal-blue: #1d3bc4;
+    --royal-blue-deep: #13288a;
+    --royal-blue-soft: rgba(29, 59, 196, 0.08);
+    --brass: #b88e3f;
+    --brass-soft: rgba(184, 142, 63, 0.14);
+    --line: rgba(24, 24, 29, 0.1);
+    --rule-line: rgba(29, 59, 196, 0.055);
+    --shadow-card: 0 18px 42px -18px rgba(20, 24, 48, 0.18), 0 2px 8px rgba(20, 24, 48, 0.06);
+    --shadow-card-hover: 0 28px 56px -18px rgba(20, 24, 48, 0.26), 0 6px 18px rgba(29, 59, 196, 0.08);
+    --background: var(--paper);
+    --foreground: var(--ink);
     color-scheme: light;
   }
 
   html[data-mode="dark"],
   html.dark {
-    --background: #1a1818;
-    --foreground: #e8e4e0;
-    --surface: #221f1f;
-    --line: rgba(196, 176, 176, 0.16);
+    --paper: #0e121b;
+    --paper-soft: #121723;
+    --paper-deep: #090c13;
+    --surface: #151b28;
+    --ink: #f2eee6;
+    --ink-muted: #b1b5c4;
+    --ink-faint: #757c91;
+    --royal-blue: #7e9dff;
+    --royal-blue-deep: #a5bcff;
+    --royal-blue-soft: rgba(126, 157, 255, 0.12);
+    --brass: #d9b465;
+    --brass-soft: rgba(217, 180, 101, 0.14);
+    --line: rgba(242, 238, 230, 0.1);
+    --rule-line: rgba(126, 157, 255, 0.06);
+    --shadow-card: 0 20px 44px -18px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-card-hover: 0 28px 60px -16px rgba(0, 0, 0, 0.78), 0 6px 20px rgba(126, 157, 255, 0.16);
+    --background: var(--paper);
+    --foreground: var(--ink);
     color-scheme: dark;
   }
 
   html {
-    scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--paper);
+    color: var(--ink);
     overflow-x: hidden;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition: background-color 0.45s ease, color 0.45s ease;
+    background-image:
+      linear-gradient(to bottom, var(--rule-line) 1px, transparent 1px),
+      radial-gradient(rgba(24, 24, 29, 0.025) 1px, transparent 1px);
+    background-size: 100% 34px, 22px 22px;
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background-image:
+      linear-gradient(to bottom, var(--rule-line) 1px, transparent 1px),
+      radial-gradient(rgba(242, 238, 230, 0.03) 1px, transparent 1px);
+  }
+
+  ::selection {
+    background-color: var(--royal-blue);
+    color: #fff;
   }
 }
 
-/* Perspective Utilities for 3D Flip Calendar and 3D Doors */
-.perspective-1000 {
-  perspective: 1000px;
-}
-.rotate-x-0 {
-  transform: rotateX(0deg);
-}
-.rotate-x-90 {
-  transform: rotateX(90deg);
+/* Signature Typography Helpers */
+.font-script {
+  font-family: 'Pinyon Script', cursive;
 }
 
-@keyframes scanline {
-  0% {
-    top: 0%;
-    opacity: 0;
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+/* Paper Surfaces */
+.paper-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.paper-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: color-mix(in srgb, var(--royal-blue) 35%, transparent);
+}
+
+.ink-button {
+  background-color: var(--royal-blue);
+  color: #ffffff;
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--royal-blue) 60%, transparent);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+html.dark .ink-button {
+  color: #0b0e17;
+}
+
+.ink-button:hover {
+  background-color: var(--royal-blue-deep);
+  transform: translateY(-2px);
+}
+
+.ink-outline-pill {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.ink-outline-pill:hover {
+  border-color: var(--royal-blue);
+  color: var(--royal-blue);
+  transform: translateY(-2px);
+}
+
+/* Subtle horizontal cotton-paper texture overlay */
+.paper-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 108, 86, 0.025) 0px,
+      rgba(120, 108, 86, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+html.dark .paper-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Translucent washi tape strip for pinned studio artifact cards */
+.washi-tape {
+  position: relative;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+/* Royal Gold Wax Seal */
+.wax-seal {
+  background: radial-gradient(circle at 30% 30%, #f0d28b 0%, #c89b42 42%, #8e6620 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 250, 224, 0.65),
+    inset 0 -3px 6px rgba(68, 42, 6, 0.55),
+    0 8px 18px -6px rgba(142, 102, 32, 0.55);
+}
+
+/* Fountain Ink Draw Animations */
+@keyframes inkDraw {
+  from {
+    stroke-dashoffset: 1;
   }
-  15% {
-    opacity: 0.85;
-  }
-  85% {
-    opacity: 0.85;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
-/* Custom scrollbar for editorial theme */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+.animate-float-pen {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Hardware accelerated card hover lift */
+.card-hover-lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+/* Custom royal scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--paper-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: #b5a8a8;
-  border-radius: 4px;
+  background: color-mix(in srgb, var(--royal-blue) 45%, #b8b0a0);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6b5c5c;
+  background: var(--royal-blue);
 }
 
 /* Custom Cursor cursor: none on interactive pointer elements */
@@ -83,10 +236,7 @@
   }
 }
 
-/* Hardware accelerated card hover lift */
-.card-hover-lift {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-hover-lift:hover {
-  transform: translateY(-6px);
+/* Utility for ink drop shimmer */
+.perspective-1000 {
+  perspective: 1000px;
 }

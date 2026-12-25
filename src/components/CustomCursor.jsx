@@ -1,180 +1,122 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * CustomCursor - Exact replication of The Smart Library Admin Cursor, customized in Pure White.
- * Source reference: https://the-smart-library.onrender.com/admin
- * 
- * Features:
- * - Direct HTML5 2D Canvas rendering for smooth 60-120fps tracking
- * - Identical 0.45 spring physics and 20-frame ribbon trail
- * - Responsive dynamic line-width tapering (Math.max(0.75, prog * (isHover ? 5.5 : 4)))
- * - Pure White styling with subtle contrast drop-shadows (visible on both light and dark backgrounds)
- * - Hover detection on interactive elements (links, buttons, inputs, selects)
- * - Safe touch-device bypass
+ * CustomCursor - Refined Royal Fountain Ink Nib cursor with delicate ribbon trail.
+ * Uses Royal Cobalt Blue ink on archival paper (light) and luminous Sapphire ink (dark).
  */
 export default function CustomCursor() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    // Check if touch device
-    if (typeof window === 'undefined') return;
-    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    if (isTouch) return;
+    if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) {
+      return;
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
 
-    let cW = (canvas.width = window.innerWidth);
-    let cH = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      cW = canvas.width = window.innerWidth;
-      cH = canvas.height = window.innerHeight;
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
-    window.addEventListener('resize', handleResize);
+    resize();
+    window.addEventListener('resize', resize);
 
-    // Pointer state matching https://the-smart-library.onrender.com/admin
-    const pointer = {
-      x: cW / 2,
-      y: cH / 2,
-      targetX: cW / 2,
-      targetY: cH / 2,
-      isHover: false,
-      hasMoved: false,
-      isVisible: true
-    };
-    const trail = [];
+    let pointer = { x: -100, y: -100 };
+    let current = { x: -100, y: -100 };
+    let isPointerActive = false;
+    let trail = [];
+    const MAX_TRAIL = 16;
 
-    const handleMouseMove = (e) => {
-      pointer.targetX = e.clientX;
-      pointer.targetY = e.clientY;
-      pointer.isVisible = true;
-
-      if (!pointer.hasMoved) {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        pointer.hasMoved = true;
+    const handleMove = (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      if (current.x === -100) {
+        current.x = e.clientX;
+        current.y = e.clientY;
       }
+      const target = e.target;
+      isPointerActive = Boolean(
+        target?.closest?.('a, button, [role="button"], input, textarea, select, label')
+      );
     };
 
-    const handleMouseOver = (e) => {
-      if (
-        e.target &&
-        e.target.closest('a, button, input, select, textarea, [role="button"], label, .cursor-pointer, summary')
-      ) {
-        pointer.isHover = true;
-      }
+    const handleLeave = () => {
+      pointer.x = -100;
+      pointer.y = -100;
+      trail = [];
     };
 
-    const handleMouseOut = (e) => {
-      if (
-        e.target &&
-        e.target.closest('a, button, input, select, textarea, [role="button"], label, .cursor-pointer, summary')
-      ) {
-        pointer.isHover = false;
-      }
-    };
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    document.addEventListener('mouseleave', handleLeave);
 
-    const handleMouseLeave = () => {
-      pointer.isVisible = false;
-    };
+    let rafId;
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    const handleMouseEnter = () => {
-      pointer.isVisible = true;
-    };
+      const isDark = document.documentElement.classList.contains('dark');
+      const inkRgb = isDark ? '126, 157, 255' : '29, 59, 196';
+      const goldRgb = isDark ? '217, 180, 101' : '184, 142, 63';
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mouseover', handleMouseOver);
-    document.addEventListener('mouseout', handleMouseOut);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
+      if (pointer.x !== -100) {
+        current.x += (pointer.x - current.x) * 0.42;
+        current.y += (pointer.y - current.y) * 0.42;
 
-    let animationFrameId;
+        trail.unshift({ x: current.x, y: current.y });
+        if (trail.length > MAX_TRAIL) trail.pop();
 
-    function renderCursor() {
-      ctx.clearRect(0, 0, cW, cH);
-
-      if (pointer.hasMoved && pointer.isVisible) {
-        // Easing interpolation (0.45 coefficient from the Smart Library admin)
-        pointer.x += (pointer.targetX - pointer.x) * 0.45;
-        pointer.y += (pointer.targetY - pointer.y) * 0.45;
-
-        trail.unshift({ x: pointer.x, y: pointer.y });
-        if (trail.length > 20) trail.pop();
-
-        // 1. Draw pure white ribbon trail with dual contrast shadow
+        // Delicate Fountain Ink Ribbon Trail
         if (trail.length > 2) {
-          ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          // Soft contrast shadow so white trail is visible even on white/light blue backgrounds
-          ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
-          ctx.shadowBlur = 6;
-
           for (let i = 0; i < trail.length - 1; i++) {
-            const p1 = trail[i];
-            const p2 = trail[i + 1];
-            const prog = 1 - i / trail.length;
+            const p0 = trail[i];
+            const p1 = trail[i + 1];
+            const progress = 1 - i / trail.length;
             ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            // Pure White trailing ribbon with smooth progressive opacity
-            ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(1, prog * 1.1)})`;
-            ctx.lineWidth = Math.max(0.75, prog * (pointer.isHover ? 5.5 : 4));
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = `rgba(${inkRgb}, ${progress * (isDark ? 0.55 : 0.42)})`;
+            ctx.lineWidth = Math.max(0.8, progress * (isPointerActive ? 4.2 : 2.8));
+            ctx.lineCap = 'round';
             ctx.stroke();
           }
-          ctx.restore();
         }
 
-        // 2. Core sleek pure white dot with crisp contrast boundary
-        ctx.save();
-        ctx.shadowColor = 'rgba(15, 23, 42, 0.45)';
-        ctx.shadowBlur = pointer.isHover ? 12 : 6;
+        // Outer subtle royal ring on interactive targets
         ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, pointer.isHover ? 7 : 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-
-        // Fine hairline border so the white dot has crisp contrast on pure white surfaces
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = 'rgba(15, 23, 42, 0.3)';
+        ctx.arc(current.x, current.y, isPointerActive ? 16 : 9, 0, Math.PI * 2);
+        ctx.strokeStyle = isPointerActive
+          ? `rgba(${goldRgb}, 0.85)`
+          : `rgba(${inkRgb}, 0.35)`;
+        ctx.lineWidth = isPointerActive ? 1.5 : 1;
         ctx.stroke();
-        ctx.restore();
+
+        // Precision Ink Droplet Core
+        ctx.beginPath();
+        ctx.arc(current.x, current.y, isPointerActive ? 3.2 : 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${inkRgb}, 0.95)`;
+        ctx.fill();
       }
 
-      animationFrameId = requestAnimationFrame(renderCursor);
-    }
+      rafId = requestAnimationFrame(animate);
+    };
 
-    animationFrameId = requestAnimationFrame(renderCursor);
+    animate();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseover', handleMouseOver);
-      document.removeEventListener('mouseout', handleMouseOut);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handleMove);
+      document.removeEventListener('mouseleave', handleLeave);
     };
   }, []);
 
   return (
     <canvas
-      ref={canvasRef}
       id="portfolio-cursor-canvas"
+      ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-[9999]"
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        pointerEvents: 'none',
-        zIndex: 9999
-      }}
+      style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh' }}
     />
   );
 }

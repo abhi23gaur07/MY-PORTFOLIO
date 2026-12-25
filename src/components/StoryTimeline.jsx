@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Clock, Calendar, Trophy, Shield, Cpu, Award, Milestone, ArrowDown, Activity } from 'lucide-react';
+import React, { useState } from 'react';
+import { Clock, Trophy, Shield, Cpu, Award, Activity } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 /**
- * StoryTimeline - "Let's go back in time" interactive mechanical history track.
- * Replicates the timeline from Rishi Thakor's portfolio (therishithakor.com).
+ * StoryTimeline - Ruled Archival Ledger Chronicle matching the Royal Pen aesthetic.
  */
 export default function StoryTimeline() {
   const [activeChapter, setActiveChapter] = useState(0);
@@ -15,19 +14,19 @@ export default function StoryTimeline() {
       when: '2026 — Present',
       title: 'B.Tech Electronics Engineering (Defence Technology)',
       subtitle: 'Rashtriya Raksha University (RRU) · Gandhinagar',
-      icon: <Shield className="w-5 h-5 text-blue-600 dark:text-cyan-400" />,
+      icon: Shield,
       bullets: [
         'Dedicated undergraduate specialization in Defence Technology and mission-critical embedded hardware.',
-        'Hands-on research and prototyping with microcontrollers (ARM Cortex-M, STM32, ESP32) and telemetry buses.',
+        'Hands-on research and prototyping with microcontrollers (ARM Cortex-M, STM32, ESP32, Raspberry Pi) and telemetry buses.',
         'Architecting next-generation sensor arrays, power budgets, and digital logic for field deployment.'
       ]
     },
     {
       year: '2026',
       when: '2026 — Present',
-      title: 'Smart India Hackathon (SIH) Champion — Rank #1 Hardware Category',
-      subtitle: '#1 in Hardware Category · #8 in Overall Category (Present)',
-      icon: <Trophy className="w-5 h-5 text-amber-500" />,
+      title: 'Smart India Hackathon (SIH) — #1 Hardware Category',
+      subtitle: '#1 in Hardware Category · #8 in Overall Category',
+      icon: Trophy,
       highlight: true,
       bullets: [
         'Secured 1st Place in the Hardware Category across the entire university round with a functioning physical prototype.',
@@ -37,10 +36,24 @@ export default function StoryTimeline() {
     },
     {
       year: '2026',
+      when: '2026 — 2027',
+      title: 'KAYA Software Hackathon — Top 10 Finalist, IIT Roorkee',
+      subtitle: 'Top 10 out of 240 Teams · National Offline Finals (29–31 January)',
+      icon: Award,
+      highlight: true,
+      badge: 'IIT Roorkee Finalist',
+      bullets: [
+        'Team Delta Neurons (SASET, Rashtriya Raksha University) cleared all online screening rounds to reach the on-campus finals co-hosted by IIT Roorkee.',
+        'Ranked Top 10 nationwide out of 240 competing teams in the very first year of engineering.',
+        'Built fast, thought critically, and shipped under pressure with mentorship from Vikram Maurya Sir.'
+      ]
+    },
+    {
+      year: '2026',
       when: '2026 — Present',
-      title: 'Head & Team Lead — Social Ears 🤟 (Team Delta Neurons)',
+      title: 'Head & Team Lead — Social Ears (Team Delta Neurons)',
       subtitle: 'Two-Way Offline Indian Sign Language (ISL) ↔ Speech & 3D AI Avatar',
-      icon: <Cpu className="w-5 h-5 text-teal-600 dark:text-teal-400" />,
+      icon: Cpu,
       bullets: [
         'Architected a 100% offline Dual-Head MS-TCN + 2-Layer Bi-GRU + CTC model quantized to 3.08 MB QUInt8 ONNX (0.89% WER · 96.7% sentence accuracy · 1.62 ms CPU latency).',
         'Engineered a 60 FPS female 3D AI interpreter GLB with 113 baked animation clips, One-Euro smooth arm IK, and 52 ARKit facial NMM blendshapes.',
@@ -50,9 +63,9 @@ export default function StoryTimeline() {
     {
       year: '2026',
       when: '2026 — Present',
-      title: 'Lead & Platform Head — Delta Neurons 🧠 (Present)',
+      title: 'Lead & Platform Head — Delta Neurons',
       subtitle: 'Assistive Cognitive Healthcare Platform for India’s NER',
-      icon: <Activity className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
+      icon: Activity,
       bullets: [
         'Designed an innovative Offline-to-Online Synchronization Engine with local queue buffering for zero-internet rural clinics.',
         'Developed culturally rooted Assamese/NER sensory reminiscence stimuli for dementia stimulation.',
@@ -64,113 +77,117 @@ export default function StoryTimeline() {
       when: '2026 — Present',
       title: 'Quantum Computing & Embedded Systems Workshops',
       subtitle: 'Qubits, Quantum Gates & Hardware Masterclasses',
-      icon: <Award className="w-5 h-5 text-blue-500" />,
+      icon: Award,
       bullets: [
-        'Participated in the intensive One-Day Workshop on Quantum Computing exploring superposition, entanglement, and logic gates.',
-        'Completed specialized hardware masterclasses in embedded C/C++, breadboard verification, and oscilloscope troubleshooting.'
+        'Completed the intensive One-Day Workshop on Quantum Computing exploring superposition, entanglement, and logic gates.',
+        'Completed specialized hardware masterclasses in Embedded C/C++, breadboard verification, and oscilloscope troubleshooting.'
       ]
     }
   ];
 
   return (
     <section
-      id="about"
-      className="relative z-10 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#f5f1ed] dark:bg-[#161414] transition-colors duration-500 border-t border-b border-[#e2dcd7] dark:border-[#272322]"
+      id="timeline"
+      className="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-14 border-t border-[var(--line)] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Analog Mechanical Clock Meter & Digits */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32 space-y-6">
-            <ScrollReveal animation="fade-right">
-              
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest bg-black/5 dark:bg-white/10 text-slate-700 dark:text-neutral-300 border border-black/10 dark:border-white/10">
-                <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
-                Chronological Milestones
-              </div>
+      <div className="hidden lg:block absolute top-0 bottom-0 left-20 w-px bg-[var(--brass)]/25 pointer-events-none" />
 
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white mt-3 font-serif italic">
-                Let's go <br className="hidden sm:inline" />
-                <span className="not-italic font-sans">back in time.</span>
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Sticky Folio Column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+            <ScrollReveal animation="fade-right">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--royal-blue)]">
+                <Clock className="w-3.5 h-3.5" />
+                Folio 04 · Chronology
+              </span>
+
+              <h2 className="font-editorial italic text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.03] text-[var(--ink)] mt-3">
+                Let&apos;s go{' '}
+                <span className="font-script font-normal text-[var(--royal-blue)] text-[1.16em]">
+                  back in time.
+                </span>
               </h2>
 
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 font-mono leading-relaxed pt-1">
-                A verified journey through hackathon victories, defence technology studies, and engineering milestones.
+              <p className="text-sm text-[var(--ink-muted)] leading-relaxed max-w-sm mt-3">
+                A verified ledger of hackathon victories, defence technology studies, and engineering milestones.
               </p>
 
-              {/* Rolling Year Indicator Box */}
-              <div className="p-6 rounded-3xl bg-white dark:bg-[#201d1c] border-2 border-[#ded6d0] dark:border-[#332b29] shadow-xl inline-block mt-4">
-                <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-neutral-500 mb-1">
-                  Active Epoch
+              {/* Archival Chapter Stamp Card */}
+              <div className="paper-card rounded-2xl p-6 inline-block mt-6">
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ink-faint)] mb-1">
+                  Active Entry
                 </div>
-                <div className="text-4xl sm:text-5xl font-black font-mono tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>{CHAPTERS[activeChapter].year}</span>
-                  <span className="text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-cyan-950/50 text-blue-700 dark:text-cyan-400 border border-blue-200 dark:border-cyan-800">
-                    Chapter 0{activeChapter + 1}
+                <div className="flex items-baseline gap-3">
+                  <span className="font-editorial text-5xl font-bold text-[var(--ink)]">
+                    {CHAPTERS[activeChapter].year}
+                  </span>
+                  <span className="font-hand text-2xl text-[var(--royal-blue)]">
+                    chapter 0{activeChapter + 1}
                   </span>
                 </div>
-                <div className="text-xs font-mono text-slate-500 dark:text-neutral-400 mt-2">
+                <div className="font-mono text-[11px] text-[var(--ink-muted)] mt-1">
                   {CHAPTERS[activeChapter].when}
                 </div>
               </div>
-
             </ScrollReveal>
           </div>
 
-          {/* Right Column: Vertical Story Track */}
+          {/* Right Vertical Ink Rail & Ledger Entries */}
           <div className="lg:col-span-7 relative">
-            
-            {/* Glowing Rail Line */}
-            <div className="absolute left-6 top-4 bottom-4 w-0.5 bg-gradient-to-b from-blue-600 via-cyan-500 to-slate-300 dark:to-neutral-800" />
+            <div className="absolute left-5 top-4 bottom-4 w-px bg-[var(--royal-blue)]/35" />
 
-            <div className="space-y-8 sm:space-y-12 pl-16 relative">
+            <div className="space-y-6 pl-14 relative">
               {CHAPTERS.map((ch, idx) => {
                 const isActive = activeChapter === idx;
-
+                const Icon = ch.icon;
                 return (
                   <div
                     key={idx}
                     onMouseEnter={() => setActiveChapter(idx)}
-                    className={`relative p-6 sm:p-8 rounded-3xl transition-all duration-300 border ${
-                      ch.highlight
-                        ? 'bg-gradient-to-br from-amber-500/[0.08] to-orange-500/[0.04] dark:from-amber-500/[0.12] dark:to-orange-500/[0.05] border-amber-400/50 dark:border-amber-500/30 shadow-xl'
-                        : 'bg-white dark:bg-[#201d1c] border-[#ded6d0] dark:border-[#332b29] shadow-md hover:shadow-xl'
+                    className={`relative paper-card rounded-2xl p-6 sm:p-7 transition-all duration-300 ${
+                      ch.highlight ? 'border-[var(--brass)]/60' : ''
                     }`}
                   >
-                    {/* Node Dot on Rail */}
+                    {/* Ink Node Dot */}
                     <div
-                      className={`absolute -left-[54px] top-8 w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
+                      className={`absolute -left-[46px] top-7 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
                         isActive
-                          ? 'bg-blue-600 text-white border-white dark:border-slate-900 scale-125 shadow-lg'
-                          : 'bg-white dark:bg-[#1a1818] border-slate-300 dark:border-neutral-700 text-slate-500 scale-100'
+                          ? 'bg-[var(--royal-blue)] border-[var(--paper)] scale-125'
+                          : 'bg-[var(--surface)] border-[var(--royal-blue)]/50'
                       }`}
                     >
-                      <div className="w-2 h-2 rounded-full bg-current" />
+                      <div
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          isActive ? 'bg-white dark:bg-[#0b0e17]' : 'bg-[var(--royal-blue)]'
+                        }`}
+                      />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-mono font-bold text-blue-700 dark:text-cyan-400 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-white/10">
-                        {ch.when}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--royal-blue)]">
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{ch.when}</span>
+                      </div>
                       {ch.highlight && (
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30">
-                          🏆 SIH Winner
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[var(--brass-soft)] text-[var(--brass)] border border-[var(--brass)]/40">
+                          {ch.badge || 'SIH Winner'}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    <h3 className="font-editorial text-2xl font-bold text-[var(--ink)] leading-snug">
                       {ch.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-neutral-400 mb-4">
+                    <p className="font-mono text-[11px] text-[var(--ink-faint)] mb-4 mt-0.5">
                       {ch.subtitle}
                     </p>
 
-                    <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-neutral-300">
+                    <ul className="space-y-2 text-xs sm:text-sm text-[var(--ink-muted)]">
                       {ch.bullets.map((b, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-blue-600 dark:text-cyan-400 font-bold shrink-0 mt-0.5">▹</span>
-                          <span>{b}</span>
+                        <li key={i} className="flex items-start gap-2.5">
+                          <span className="text-[var(--royal-blue)] font-bold shrink-0 mt-0.5">▹</span>
+                          <span className="leading-relaxed">{b}</span>
                         </li>
                       ))}
                     </ul>
@@ -178,20 +195,9 @@ export default function StoryTimeline() {
                 );
               })}
             </div>
-
           </div>
-
         </div>
       </div>
     </section>
   );
 }
-
-function ActivityIcon(props) {
-  return (
-    <svg {...props} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M22 12h-4l-3 9L9 3l-3 9H2" />
-    </svg>
-  );
-}
-

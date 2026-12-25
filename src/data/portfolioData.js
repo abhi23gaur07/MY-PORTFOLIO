@@ -16,10 +16,10 @@ export const portfolioData = {
     bio: "Full Stack & Embedded IoT Developer bridging physical hardware and web applications. Experienced in developing responsive, real-time dashboards and interfacing microcontrollers with scalable cloud backends using modern JavaScript, C/C++, and IoT protocols. Committed to building robust, data-driven connected products that deliver measurable real-world impact.",
     quote: "Be a living electronic circuit: Practice resistance where needed, like a Resistor. Preserve energy where needed, like a Capacitor. Direct energy where needed, like a Diode. And above all, be driven by a purpose, like an Integrated Circuit.",
     stats: [
-      { label: "Institution", value: "RRU", context: "National Importance Institute" },
-      { label: "Official Major", value: "Defence Tech", context: "B.Tech Electronics @ RRU" },
+      { label: "Major", value: "Electronics Engineering", context: "B.Tech Undergraduate" },
+      { label: "Specialization", value: "Defence Technology", context: "Rashtriya Raksha University" },
       { label: "Core Competency", value: "Embedded & IoT", context: "Firmware & Circuitry" },
-      { label: "Flagship Repositories", value: "4+", context: "Aqua Saviour, Nexus Nurture & More" }
+      { label: "Flagship Repositories", value: "4+", context: "Aqua Saviour, Nexus Nurture, Social Ears & More" }
     ]
   },
 
@@ -198,13 +198,34 @@ export const portfolioData = {
       year: "2026 – Present",
       type: "Competitive Hackathon Win",
       highlight: true,
-      description: "Secured 1st Place in the Hardware Category and 8th Place in the Overall Category at the university-wide SIH Internal Round. Competed against dozens of engineering teams by demonstrating an end-to-end working hardware prototype that merged microcontrollers, sensor arrays, and low-latency digital communication.",
+      description: "Secured 1st Place in the Hardware Category and 8th Place in the Overall Category among the top 64 teams at the university-wide SIH Internal Round. Competed against multidisciplinary engineering teams by demonstrating an end-to-end working hardware prototype that merged microcontrollers, sensor arrays, and low-latency digital communication.",
       takeaways: [
         "Honored with #1 Hardware position by academic and industry jury panels",
         "Pioneered rapid embedded hardware troubleshooting and live demonstration under tight deadlines",
         "Demonstrated technical leadership, agile problem solving, and circuit optimization"
       ],
       tags: ["SIH Internal Round", "Rank #1 Hardware", "Rank #8 Overall", "Embedded Systems", "Rashtriya Raksha University"]
+    },
+    {
+      id: "kaya-hackathon-finalist",
+      rank: "Top 10 Finalist (Out of 240 Teams)",
+      overallRank: "National Offline Finals · IIT Roorkee",
+      title: "KAYA Software Hackathon — National Hackathon, IIT Roorkee",
+      venue: "Co-hosted by IIT Roorkee (Team Delta Neurons · SASET, RRU)",
+      location: "IIT Roorkee Campus · Offline Finals: 29–31 January",
+      year: "2026 – 2027",
+      type: "National Hackathon Finalist",
+      highlight: true,
+      linkedinUrl: "https://lnkd.in/p/dD6m7qMD",
+      mentor: "Vikram Maurya Sir",
+      description: "Team Delta Neurons (representing SASET, Rashtriya Raksha University) cleared all online screening rounds to qualify for the offline finals of the KAYA Software Hackathon, co-hosted by IIT Roorkee (29–31 January). Secured a Top 10 spot out of 240 competing teams in the very first year of engineering.",
+      takeaways: [
+        "Qualified Top 10 out of 240 teams nationwide in the very first year of engineering",
+        "Cleared all online evaluation rounds to earn an on-campus pitch at IIT Roorkee (29–31 January)",
+        "Represented SASET, Rashtriya Raksha University as Team Delta Neurons",
+        "Guided and supported by Mentor Vikram Maurya Sir"
+      ],
+      tags: ["IIT Roorkee", "KAYA Hackathon", "Top 10 / 240 Teams", "Team Delta Neurons", "AI & Software", "SASET · RRU"]
     },
     {
       id: "rru-tech-showcase",

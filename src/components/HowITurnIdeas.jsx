@@ -1,208 +1,317 @@
-import React, { useState } from 'react';
-import { 
-  Search, 
-  Cpu, 
-  Code, 
-  CloudLightning, 
-  ArrowRight, 
-  CheckCircle2, 
-  Activity, 
-  Zap, 
-  Layers,
-  ShieldCheck
-} from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CheckCircle2 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import ScrollReveal from './ScrollReveal';
+import RoyalPenIcon from './RoyalPenIcon';
 
-export default function HowITurnIdeas() {
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * HowITurnIdeas - Exact Inspiration from Reel Frames 00:05–00:06!
+ * "Talk, sketch, build, launch."
+ * As you scroll through this section, the Royal Fountain Pen physically glides
+ * along the curved SVG ink path drawing connectors between Steps (1) → (2) → (3) → (4).
+ */
+export default function HowITurnIdeas({ mode = 'light' }) {
   const { workflow } = portfolioData;
   const [activeStep, setActiveStep] = useState(0);
+  const [drawProgress, setDrawProgress] = useState(0);
+  const sectionRef = useRef(null);
+  const pathRef = useRef(null);
+  const [penPos, setPenPos] = useState({ x: 75, y: 120, angle: -34 });
 
-  const stepIcons = [
-    <Search className="w-6 h-6 text-blue-600 dark:text-cyan-400" />,
-    <Cpu className="w-6 h-6 text-cyan-600 dark:text-cyan-300" />,
-    <Code className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />,
-    <CloudLightning className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+  const shortLabels = ['Talk', 'Sketch', 'Build', 'Launch'];
+
+  // Node positions in our 1000x260 drafting canvas SVG
+  const nodeCoords = [
+    { x: 95, y: 132 },
+    { x: 365, y: 68 },
+    { x: 645, y: 185 },
+    { x: 905, y: 95 }
   ];
+
+  // Flowing hand-drawn fountain pen path connecting 1 -> 2 -> 3 -> 4
+  const curveD =
+    'M 95 132 C 190 132, 235 68, 365 68 C 495 68, 520 185, 645 185 C 765 185, 800 95, 905 95';
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 72%',
+        end: 'bottom 58%',
+        scrub: 0.45,
+        onUpdate: (self) => {
+          const p = Math.min(1, Math.max(0, self.progress));
+          setDrawProgress(p);
+          if (pathRef.current) {
+            const total = pathRef.current.getTotalLength();
+            const pt = pathRef.current.getPointAtLength(total * p);
+            const ahead = pathRef.current.getPointAtLength(Math.min(total, total * p + 6));
+            const slope = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * (180 / Math.PI);
+            setPenPos({
+              x: pt.x,
+              y: pt.y,
+              angle: -34 + Math.max(-14, Math.min(14, slope * 0.28))
+            });
+          }
+          // Auto-highlight step as the pen passes each node
+          if (p < 0.25) setActiveStep(0);
+          else if (p < 0.55) setActiveStep(1);
+          else if (p < 0.85) setActiveStep(2);
+          else setActiveStep(3);
+        }
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const deepDives = [
     {
-      focus: "Requirements Formulation & Tactical Viability",
+      focus: 'Requirements Formulation & Tactical Viability',
       bullets: [
-        "Analyzing physical and operational deployment constraints (ambient temperature, power availability, RF signal attenuation).",
-        "Assessing whether data processing belongs on the edge (microcontroller) or cloud services to reduce latency.",
-        "Defining sensor specifications: sampling frequency, resolution, sensitivity, and power drain.",
-        "Formulating strict bill-of-materials (BOM) cost, component sourcing, and defence-grade reliability."
+        'Analyzing physical and operational deployment constraints (temperature, power, RF attenuation).',
+        'Deciding edge (microcontroller) vs. cloud processing to minimize real-time latency.',
+        'Defining sensor specifications: sampling rate, resolution, accuracy, and battery drain.',
+        'Setting strict bill-of-materials (BOM) cost, sourcing, and reliability targets.'
       ]
     },
     {
-      focus: "Silicon Selection & Schematic Topologies",
+      focus: 'Silicon Selection & Schematic Topologies',
       bullets: [
-        "Choosing microcontrollers: ARM Cortex-M & STM32 (deterministic execution), ESP32 (Wi-Fi/BLE & dual-core), or Arduino.",
-        "Schematic circuit drafting with noise filtering, decoupling capacitors, and pull-up/pull-down resistor banks.",
-        "Routing communication protocols: I2C for modular sensors, SPI for high-speed displays/storage, UART for telemetry transceivers.",
-        "Power budgeting: LDO regulators, buck-boost converters, and battery discharge curves."
+        'Choosing microcontrollers: ARM Cortex-M & STM32, ESP32 (Wi-Fi/BLE), Raspberry Pi, or Arduino.',
+        'Drafting schematics with decoupling capacitors, noise filtering, and clean pull-up banks.',
+        'Routing communication buses: I²C for sensors, SPI for fast peripherals, UART for telemetry.',
+        'Power budgeting: LDO regulators, buck-boost converters, and battery discharge profiles.'
       ]
     },
     {
-      focus: "Firmware Logic & Breadboard Verification",
+      focus: 'Firmware Logic & Breadboard Verification',
       bullets: [
-        "Writing clean, modular Embedded C/C++ with deterministic state machines and minimal interrupt latency.",
-        "Implementing sensor calibration algorithms, noise filtering, and hardware switch debouncing.",
-        "Breadboard circuit assembly, verifying signal integrity via logic analyzers and digital multimeters.",
-        "Designing local fail-safes: watchdog timers, non-volatile memory (EEPROM/Flash) state retention."
+        'Writing clean Embedded C/C++ with deterministic state machines and low interrupt latency.',
+        'Implementing calibration routines, DMA buffering, and hardware switch debouncing.',
+        'Verifying signal integrity using logic analyzers, oscilloscopes, and multimeters.',
+        'Adding local fail-safes: watchdog timers and EEPROM/Flash state persistence.'
       ]
     },
     {
-      focus: "Cloud Pipelines & Field-Hardened Deployment",
+      focus: 'Cloud Pipelines & Field-Hardened Deployment',
       bullets: [
-        "Establishing low-overhead communication via lightweight MQTT publish/subscribe and secure REST endpoints.",
-        "Developing offline-to-online buffering queues to ensure zero data loss during network blackouts (as built in Delta Neurons).",
-        "Building resilient offline-first edge PWAs with quantized ONNX inference and IndexedDB caching (as engineered in Social Ears for zero-internet public counters).",
-        "Field stress testing under vibration, temperature, and electrical surges prior to permanent enclosure assembly."
+        'Lightweight MQTT pub/sub, WebSockets, and secure REST telemetry APIs.',
+        'Offline-to-online sync queues for zero data loss during blackouts (Delta Neurons).',
+        'Quantized on-device ONNX inference & offline PWA caching (Social Ears).',
+        'Real-world field stress testing under noise, surges, and continuous operation.'
       ]
     }
   ];
 
   return (
-    <section id="workflow" className="py-24 relative overflow-hidden bg-black/[0.02] dark:bg-black/20 transition-colors duration-500">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <ScrollReveal animation="fade-up">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-block border border-blue-200 dark:border-cyan-500/30 bg-blue-50 dark:bg-cyan-500/10 rounded-full px-4 py-1.5 text-xs text-blue-700 dark:text-cyan-400 font-bold mb-4 tracking-wider uppercase shadow-xs">
-              {workflow.badge}
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white leading-tight tracking-tight mb-5">
-              Here's How I Turn Ideas Into{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400">
-                Real-World Applications
-              </span>
-            </h2>
-            <p className="text-slate-600 dark:text-neutral-300 text-base sm:text-lg leading-relaxed">
-              {workflow.description}
-            </p>
-          </div>
-        </ScrollReveal>
+    <section
+      id="workflow"
+      ref={sectionRef}
+      className="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-14 border-t border-[var(--line)] overflow-hidden"
+    >
+      {/* Subtle Classic Left Rule */}
+      <div className="hidden lg:block absolute top-0 bottom-0 left-20 w-px bg-[var(--brass)]/25 pointer-events-none" />
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {workflow.steps.map((step, index) => {
-            const isSelected = activeStep === index;
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Heading matching Reel Frame 00:05 */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--royal-blue)] block mb-3">
+              Folio 02 · Engineering Process
+            </span>
+            <h2 className="font-editorial italic text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.02] text-[var(--ink)]">
+              Talk, sketch,{' '}
+              <span className="text-[var(--royal-blue)]">build, launch.</span>
+            </h2>
+          </div>
+          <p className="font-hand text-2xl sm:text-3xl text-[var(--ink-muted)]">
+            scroll &amp; watch the pen connect the dots ↴
+          </p>
+        </div>
+
+        {/* Desktop Interactive Scroll-Drawn Ink Path Canvas */}
+        <div className="hidden md:block relative w-full paper-card rounded-3xl px-6 py-8 sm:px-10 sm:py-10 mb-8 overflow-visible">
+          <div className="relative w-full aspect-[1000/270]">
+            <svg
+              viewBox="0 0 1000 270"
+              className="w-full h-full overflow-visible"
+              fill="none"
+            >
+              {/* Faint guide dashed line */}
+              <path
+                d={curveD}
+                stroke="var(--ink-faint)"
+                strokeWidth="1.6"
+                strokeDasharray="6 8"
+                opacity="0.32"
+              />
+
+              {/* Live drawn royal blue ink curve */}
+              <path
+                ref={pathRef}
+                d={curveD}
+                stroke="var(--royal-blue)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                pathLength="1"
+                style={{
+                  strokeDasharray: 1,
+                  strokeDashoffset: 1 - drawProgress
+                }}
+              />
+
+              {/* 4 Hand-Drawn Numbered Circles */}
+              {nodeCoords.map((pt, idx) => {
+                const reached = drawProgress >= idx / 3 - 0.04;
+                const isSelected = activeStep === idx;
+                return (
+                  <g
+                    key={idx}
+                    className="cursor-pointer"
+                    onClick={() => setActiveStep(idx)}
+                  >
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={isSelected ? 31 : 26}
+                      fill={isSelected ? 'var(--royal-blue)' : 'var(--surface)'}
+                      stroke={reached ? 'var(--royal-blue)' : 'var(--ink-faint)'}
+                      strokeWidth={isSelected ? '3' : '2.2'}
+                      style={{ transition: 'all 0.25s ease' }}
+                    />
+                    <text
+                      x={pt.x}
+                      y={pt.y + 7}
+                      textAnchor="middle"
+                      fontFamily="'Caveat', cursive"
+                      fontSize="28"
+                      fontWeight="700"
+                      fill={isSelected ? (mode === 'dark' ? '#0b0e17' : '#ffffff') : 'var(--ink)'}
+                    >
+                      {idx + 1}
+                    </text>
+
+                    {/* Handwritten label */}
+                    <text
+                      x={pt.x}
+                      y={idx === 1 ? pt.y - 40 : pt.y + 58}
+                      textAnchor="middle"
+                      fontFamily="'Caveat', cursive"
+                      fontSize="28"
+                      fontWeight="600"
+                      fill={isSelected ? 'var(--royal-blue)' : 'var(--ink-muted)'}
+                    >
+                      {shortLabels[idx]}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* THE GLIDING ROYAL FOUNTAIN PEN TRACING THE CURVE ON SCROLL */}
+            <div
+              className="absolute pointer-events-none z-20"
+              style={{
+                left: `${(penPos.x / 1000) * 100}%`,
+                top: `${(penPos.y / 270) * 100}%`,
+                transform: 'translate(0, 0)',
+                transition: 'left 80ms linear, top 80ms linear'
+              }}
+            >
+              <RoyalPenIcon size={135} angle={penPos.angle} mode={mode} />
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Step Cards (Click to switch Deep Dive) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {workflow.steps.map((step, idx) => {
+            const isSelected = activeStep === idx;
             return (
-              <ScrollReveal key={step.number} animation="fade-up" delay={index * 120}>
-                <div
-                  onClick={() => setActiveStep(index)}
-                  className={`cursor-pointer rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between relative group h-full card-hover-lift ${
+              <button
+                key={step.number}
+                type="button"
+                onClick={() => setActiveStep(idx)}
+                className={`text-left rounded-2xl p-5 transition-all duration-300 border ${
                   isSelected
-                    ? 'bg-white dark:bg-[#201d1c] border-2 border-blue-600 dark:border-cyan-400 shadow-xl shadow-blue-500/10 -translate-y-1.5'
-                    : 'bg-white dark:bg-[#201d1c] border border-slate-200 dark:border-[#332b29] shadow-sm hover:border-blue-400 dark:hover:border-cyan-500/50 hover:shadow-md hover:-translate-y-1'
+                    ? 'paper-card border-[var(--royal-blue)] -translate-y-1'
+                    : 'bg-[var(--surface)]/75 border-[var(--line)] hover:border-[var(--royal-blue)]/40'
                 }`}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className={`text-2xl font-mono font-black ${
-                      isSelected ? 'text-blue-600 dark:text-cyan-400' : 'text-slate-400 dark:text-neutral-500 group-hover:text-blue-600 dark:group-hover:text-cyan-400'
-                    }`}>
-                      {step.number}
-                    </span>
-                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all ${
-                      isSelected ? 'bg-blue-50 dark:bg-white/10 border border-blue-200 dark:border-white/10 shadow-sm' : 'bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/5'
-                    }`}>
-                      {stepIcons[index]}
-                    </div>
-                  </div>
-
-                  <p className="text-xs font-mono text-blue-600 dark:text-cyan-400 uppercase tracking-widest font-bold mb-1">
-                    {step.subtitle}
-                  </p>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 leading-snug group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                    {step.title}
-                  </h3>
-                  <p className="text-slate-600 dark:text-neutral-300 text-sm leading-relaxed mb-6 font-normal">
-                    {step.description}
-                  </p>
+                <div className="flex items-center justify-between mb-2">
+                  <span
+                    className={`font-hand text-3xl font-bold leading-none ${
+                      isSelected ? 'text-[var(--royal-blue)]' : 'text-[var(--ink-faint)]'
+                    }`}
+                  >
+                    ({idx + 1}) {shortLabels[idx]}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)]">
+                    Phase {step.number}
+                  </span>
                 </div>
-
-                <div>
-                  <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex flex-wrap gap-1.5">
-                    {step.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`text-[11px] font-mono px-2.5 py-1 rounded-md transition-colors ${
-                          isSelected
-                            ? 'bg-blue-50 dark:bg-cyan-950/60 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-cyan-800 font-semibold'
-                            : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-neutral-400 border border-slate-200 dark:border-white/10'
-                        }`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 group-hover:underline">
-                    <span>{isSelected ? 'Viewing Deep Dive' : 'Click for Deep Dive'}</span>
-                    <ArrowRight className={`w-3.5 h-3.5 transition-transform ${isSelected ? 'rotate-90' : 'group-hover:translate-x-1'}`} />
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
+                <h3 className="font-editorial text-lg font-bold text-[var(--ink)] leading-snug mb-1.5">
+                  {step.title}
+                </h3>
+                <p className="text-xs text-[var(--ink-muted)] leading-relaxed line-clamp-3">
+                  {step.description}
+                </p>
+              </button>
             );
           })}
         </div>
 
-        {/* Selected Step Deep Dive Panel */}
-        <ScrollReveal animation="zoom-in" delay={200}>
-          <div className="bg-white dark:bg-[#201d1c] border border-slate-200 dark:border-[#332b29] rounded-3xl p-6 sm:p-8 shadow-xl">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100 dark:border-white/10">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-white/10 border border-blue-200 dark:border-white/10 flex items-center justify-center font-mono font-black text-xl text-blue-700 dark:text-cyan-400 shadow-sm">
-                  {workflow.steps[activeStep].number}
-                </div>
-                <div>
-                  <span className="text-xs font-mono text-blue-600 dark:text-cyan-400 uppercase tracking-widest font-bold">
-                    Phase {activeStep + 1} Deep Dive
-                  </span>
-                  <h4 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                    {workflow.steps[activeStep].title} — <span className="text-blue-600 dark:text-cyan-400 font-semibold">{deepDives[activeStep].focus}</span>
-                  </h4>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-slate-500 dark:text-neutral-400">Step Switcher:</span>
-                <div className="flex gap-1.5">
-                  {[0, 1, 2, 3].map((num) => (
-                    <button
-                      key={num}
-                      onClick={() => setActiveStep(num)}
-                      className={`w-8 h-8 rounded-lg text-xs font-mono font-bold transition-all ${
-                        activeStep === num
-                          ? 'bg-blue-600 dark:bg-cyan-500 text-white dark:text-slate-900 shadow-md'
-                          : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10'
-                      }`}
-                    >
-                      0{num + 1}
-                    </button>
-                  ))}
-                </div>
-              </div>
+        {/* Active Step Deep-Dive Notebook Card */}
+        <div className="paper-card rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-[var(--line)]">
+            <div>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--royal-blue)]">
+                Field Notes · Step 0{activeStep + 1} / 04
+              </span>
+              <h4 className="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)] mt-0.5">
+                {workflow.steps[activeStep].title} —{' '}
+                <em className="text-[var(--royal-blue)] font-normal">
+                  {deepDives[activeStep].focus}
+                </em>
+              </h4>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
-              {deepDives[activeStep].bullets.map((bullet, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
-                  <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-cyan-400 shrink-0 mt-0.5" />
-                  <p className="text-slate-700 dark:text-neutral-300 text-sm leading-relaxed">
-                    {bullet}
-                  </p>
-                </div>
+            <div className="flex gap-1.5">
+              {[0, 1, 2, 3].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setActiveStep(n)}
+                  className={`w-9 h-9 rounded-full font-mono text-xs font-bold border transition-all ${
+                    activeStep === n
+                      ? 'bg-[var(--royal-blue)] text-white dark:text-[#0b0e17] border-[var(--royal-blue)]'
+                      : 'bg-[var(--paper-soft)] text-[var(--ink-muted)] border-[var(--line)] hover:border-[var(--royal-blue)]'
+                  }`}
+                >
+                  0{n + 1}
+                </button>
               ))}
             </div>
           </div>
-        </ScrollReveal>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {deepDives[activeStep].bullets.map((bullet, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-3 p-4 rounded-xl bg-[var(--paper-soft)] border border-[var(--line)]"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[var(--royal-blue)] shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
+                  {bullet}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
