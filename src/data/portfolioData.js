@@ -123,34 +123,34 @@ export const portfolioData = {
       }
     },
     {
-      id: "smart-library",
-      repoName: "the-smart-library",
-      title: "The Smart Library · Automated Circulation & WhatsApp Reminder System",
-      shortTitle: "The Smart Library",
-      category: "Full-Stack Software & Automation",
+      id: "social-ears",
+      repoName: "SOCIALEARS-BY-DELTA-NEURONS",
+      title: "Social Ears 🤟 · Two-Way Offline ISL ↔ Speech & 3D AI Avatar Translator",
+      shortTitle: "Social Ears",
+      category: "Edge AI & Accessibility · Two-Way Offline ISL & 3D Avatar",
       featured: true,
-      githubUrl: "https://github.com/abhi23gaur07/the-smart-library",
-      demoUrl: "https://github.com/abhi23gaur07/the-smart-library",
+      githubUrl: "https://github.com/abhi23gaur07/SOCIALEARS-BY-DELTA-NEURONS",
+      demoUrl: "https://socialears-by-delta-neurons.vercel.app",
       year: "2026",
       period: "2026 – Present",
-      role: "Lead & Project Head (Present)",
+      role: "Head & Team Lead (Present)",
       roleStatus: "Present",
-      badge: "Full-Stack Software",
-      status: "Production Ready · 2026 Present",
-      summary: "A full-stack automated library circulation software platform featuring automated 48-hour hold reservations, high-concurrency SQLite WAL database architecture, and instant multi-channel WhatsApp reminder notifications.",
-      fullDescription: "Built with an institutional focus for Rashtriya Raksha University, this software platform modernizes campus library circulation through automated digital workflows. It features real-time catalog search and book availability tracking, student self-service reservations with automatic 48-hour expiration, and a high-performance SQLite WAL backend. Crucially, a background cron daemon manages automatic WhatsApp notifications for overdue books, checkouts, and fine collections, drastically minimizing manual administrative overhead.",
+      badge: "Edge AI & Accessibility",
+      status: "Live Deployment · Offline PWA",
+      summary: "A 100% offline, two-way Indian Sign Language (ISL) ↔ Speech & 3D AI Avatar translator built for public counters (banks, railways, hospitals) by Team Delta Neurons. Runs a quantized Dual-Head MS-TCN + Bi-GRU ONNX model, MediaPipe 204-dim landmark tracking, and a 60 FPS female 3D interpreter purely on-device — even in Airplane Mode.",
+      fullDescription: "Spearheaded as Head & Team Lead of Team Delta Neurons for Problem Statement PS2 (Indian Sign Language to Speech, Both Ways). Millions of Deaf citizens in India face communication barriers at everyday public service counters where staff rarely know ISL. Social Ears solves this completely offline on mid-range Android phones and desktops: it captures continuous multi-sign ISL streams with both hands and facial Non-Manual Markers (NMMs), extracts signer-normalized 204-dimensional features via local MediaPipe Tasks, decodes glosses and sentence modality (Statement / Yes-No / WH-Question / Negation) in 1.62 ms using a 3.08 MB QUInt8 ONNX Dual-Head MS-TCN + 2-Layer Bi-GRU + CTC model, and speaks natural English via local TTS. Replies from hearing staff are translated back into ISL SOV + WH-final grammar (with ₹ currency expansion and fingerspelling fallback) signed by a pre-rigged female 3D AI interpreter featuring 113 baked animation clips and 52 ARKit facial NMM blendshapes.",
       highlights: [
-        "Automated WhatsApp reminder engine reducing overdue books by over 60%",
-        "High-performance SQLite WAL mode ensuring zero lock-ups during peak circulation",
-        "48-hour automated reservation expiry engine freeing uncollected inventory",
-        "Multi-role role-based access control (Student, Librarian, Super Admin)",
-        "Integrated RRU Institutional Repository & Digital Library catalog"
+        "0.89% WER, 96.7% Sentence Accuracy & 99.7% Modality Accuracy across 994 unseen-signer test clips (NVIDIA RTX 5050 CUDA)",
+        "Dual-Head MS-TCN + 2-Layer Bi-GRU + CTC model quantized to 3.08 MB QUInt8 ONNX running in 1.62 ms CPU latency",
+        "100% Offline-First PWA (77.62 MB Service Worker + IndexedDB bundle) with Phone Eco Mode (18 FPS / 320×240) for mid-range Android",
+        "Pre-rigged Female 3D AI Interpreter (isl_girl_animated.glb) with 113 baked AnimationClips, One-Euro IK & 52 ARKit facial NMMs",
+        "111 ISL Glosses, 48 continuous sentence templates, 180° split-screen counter mode & 2-second custom sign teaching"
       ],
-      techStack: ["Node.js v18+", "Express.js", "SQLite (WAL Mode)", "WhatsApp Cloud API", "Cron Automation", "JavaScript", "REST APIs", "Tailwind CSS"],
+      techStack: ["PyTorch CUDA", "ONNX Runtime Web", "MediaPipe Tasks", "Three.js / GLB Avatar", "TypeScript", "Vite PWA", "ISL SOV NLP", "IndexedDB & SW", "Python"],
       stats: {
-        booksProcessed: "10,000+",
-        notificationType: "Automated WhatsApp",
-        latency: "< 50ms DB queries"
+        wordErrorRate: "0.89% WER",
+        sentenceAcc: "96.7% Acc",
+        architecture: "113 3D Clips · 1.62ms"
       }
     },
     {
@@ -274,19 +274,19 @@ export const portfolioData = {
       impact: "Eliminated unoccupied HVAC cooling waste and reduced residential electrical energy consumption by up to 38% with sub-15ms edge actuation latency."
     },
     {
-      id: "lead-smart-library",
-      role: "Lead & Project Head (Present)",
-      project: "The Smart Library System",
-      organization: "Rashtriya Raksha University",
+      id: "lead-social-ears",
+      role: "Head & Team Lead (Present)",
+      project: "Social Ears (Two-Way Offline ISL ↔ Speech & 3D AI Avatar)",
+      organization: "Team Delta Neurons · Problem Statement PS2",
       period: "2026 – Present",
-      description: "Steered the architectural design and multi-module implementation of the automated university library system.",
+      description: "Led Team Delta Neurons end-to-end as Head & Team Lead, architecting an offline-first, two-way Indian Sign Language translator combining deep sequence modeling, real-time computer vision, and a 3D AI avatar.",
       responsibilities: [
-        "Led the software engineering workflow, architecting full-stack web modules, RESTful endpoints, and relational database schemas",
-        "Architected SQLite database schemas in WAL mode and developed fail-safe automated WhatsApp alert cron jobs",
-        "Enforced clean code standards, Git workflow versioning, and rigorous unit & integration testing",
-        "Liaised with RRU university administration to tailor circulation algorithms to institutional policy guidelines"
+        "Directed the full ML-to-edge pipeline: MediaPipe 204-dim signer-normalized extraction, 6+1 domain augmentations, and CUDA training of the Dual-Head MS-TCN + 2-Layer Bi-GRU + CTC model",
+        "Achieved 0.89% WER, 96.7% sentence accuracy, and 99.7% modality accuracy on 994 unseen-signer clips, then quantized to a 3.08 MB QUInt8 ONNX model (1.62 ms CPU latency)",
+        "Engineered the 60 FPS female 3D ISL interpreter (113 baked GLB AnimationClips, One-Euro smooth arm IK & 52 ARKit facial NMMs) paired with ISL SOV + WH-final grammar translation",
+        "Architected the 77.62 MB Airplane-Mode Progressive Web App with Phone Eco Mode (18 FPS / 320×240), 180° counter split-screen mode, and IndexedDB 2-second custom sign teaching"
       ],
-      impact: "Eliminated manual tracking bottlenecks and set a new standard for campus software automation systems."
+      impact: "Enabled zero-internet, sub-second two-way ISL communication at public counters (banks, railways, hospitals) with 100% real-video verification and mid-range Android support."
     },
     {
       id: "lead-delta-neurons",
@@ -409,7 +409,7 @@ export const portfolioData = {
           {
             name: "Technical Leadership & Project Direction",
             categoryTag: "Team Stewardship",
-            description: "Lead multidisciplinary engineering teams from scratch, managing sprint milestones, technical reviews, and executing award-winning solutions like The Smart Library and Delta Neurons.",
+            description: "Lead multidisciplinary engineering teams from scratch, managing sprint milestones, technical reviews, and executing flagship solutions like Social Ears, Aqua Saviour, and Delta Neurons.",
             tools: ["Team Leadership", "Sprint Milestones", "Architecture Ownership", "Milestone Delivery"],
             level: 94
           },

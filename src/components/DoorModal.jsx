@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ExternalLink, Trophy, Shield, Cpu, Activity, CheckCircle2, ArrowRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import SocialEarsShowcase from './SocialEarsShowcase';
 
 /**
  * DoorModal - Immersive exhibition room revealed when walking through a door.
@@ -24,8 +26,8 @@ export default function DoorModal({ project, isOpen, onClose }) {
 
   if (!isOpen || !project) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-300">
+  return createPortal(
+    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-300">
       
       {/* Backdrop click to dismiss */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -81,6 +83,9 @@ export default function DoorModal({ project, isOpen, onClose }) {
           <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-neutral-300">
             {project.fullDescription || project.summary}
           </p>
+
+          {/* Interactive Two-Way Architecture & Benchmark Showcase for Social Ears */}
+          {project.id === 'social-ears' && <SocialEarsShowcase />}
 
           {/* Architecture Highlights */}
           {project.highlights && project.highlights.length > 0 && (
@@ -170,6 +175,7 @@ export default function DoorModal({ project, isOpen, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

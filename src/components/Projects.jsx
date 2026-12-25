@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   ExternalLink, 
-  BookOpen, 
+  Ear, 
   Brain, 
   Droplets,
   Home,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import ScrollReveal from './ScrollReveal';
+import SocialEarsShowcase from './SocialEarsShowcase';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Projects() {
@@ -37,8 +38,8 @@ export default function Projects() {
         return <Droplets className="w-6 h-6 text-blue-600" />;
       case 'nexus-nurture':
         return <Home className="w-6 h-6 text-blue-600" />;
-      case 'smart-library':
-        return <BookOpen className="w-6 h-6 text-blue-600" />;
+      case 'social-ears':
+        return <Ear className="w-6 h-6 text-teal-600" />;
       case 'delta-neurons':
       default:
         return <Brain className="w-6 h-6 text-blue-600" />;
@@ -62,7 +63,7 @@ export default function Projects() {
               </span>
             </h2>
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              Curated, high-impact repositories showcasing underground pipeline acoustic ToF &amp; GIS surveillance, 3D smart home edge energy automation, automated circulation, and cognitive healthcare telemetry.
+              Curated, high-impact repositories showcasing underground pipeline acoustic ToF &amp; GIS surveillance, 3D smart home edge energy automation, two-way offline Indian Sign Language &amp; 3D AI avatar translation, and cognitive healthcare telemetry.
             </p>
           </div>
         </ScrollReveal>
@@ -95,7 +96,7 @@ export default function Projects() {
                         {project.status || '2026 · Present'}
                       </span>
                       <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold text-blue-800 bg-blue-100/70 border border-blue-200">
-                        2026 · Lead & Project Head (Present)
+                        {project.year || '2026'} · {project.role || 'Lead & Project Head (Present)'}
                       </span>
                     </div>
 
@@ -122,7 +123,11 @@ export default function Projects() {
 
                   {/* Project Title with Icon */}
                   <div className="flex items-start gap-3.5 mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 mt-1 shadow-sm">
+                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 mt-1 shadow-sm border ${
+                      project.id === 'social-ears'
+                        ? 'bg-teal-50 border-teal-200'
+                        : 'bg-blue-50 border-blue-200'
+                    }`}>
                       {renderProjectIcon(project.id)}
                     </div>
                     <div>
@@ -139,6 +144,9 @@ export default function Projects() {
                   <p className="text-slate-600 text-sm leading-relaxed mb-6 font-normal">
                     {project.summary}
                   </p>
+
+                  {/* Bespoke Interactive Two-Way Preview for Social Ears */}
+                  {project.id === 'social-ears' && <SocialEarsShowcase compact={true} />}
 
                   {/* Key Architecture Highlights */}
                   <div className="space-y-2 mb-6 bg-blue-50/50 border border-blue-100 rounded-2xl p-4">
@@ -238,7 +246,7 @@ export default function Projects() {
 
       {/* Modal for Technical Specs (Light Theme) */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
             <div className="flex justify-between items-start mb-5 pb-4 border-b border-slate-100">
               <div>
@@ -260,6 +268,12 @@ export default function Projects() {
             <p className="text-slate-600 text-sm leading-relaxed mb-6 font-normal">
               {selectedProject.fullDescription}
             </p>
+
+            {selectedProject.id === 'social-ears' && (
+              <div className="mb-6">
+                <SocialEarsShowcase forceLight={true} />
+              </div>
+            )}
 
             <h4 className="text-sm font-bold font-mono text-blue-700 uppercase tracking-wider mb-3">
               Full Feature Implementations:

@@ -38,13 +38,13 @@ export default function StoryTimeline() {
     {
       year: '2026',
       when: '2026 — Present',
-      title: 'Project Head & Architect — The Smart Library System (Present)',
-      subtitle: 'Rashtriya Raksha University Campus Circulation Platform',
-      icon: <Cpu className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+      title: 'Head & Team Lead — Social Ears 🤟 (Team Delta Neurons)',
+      subtitle: 'Two-Way Offline Indian Sign Language (ISL) ↔ Speech & 3D AI Avatar',
+      icon: <Cpu className="w-5 h-5 text-teal-600 dark:text-teal-400" />,
       bullets: [
-        'Engineered an automated campus circulation platform with high-concurrency SQLite WAL database architecture.',
-        'Integrated automated multi-channel WhatsApp reminder alerts reducing student book overdues by >60%.',
-        'Implemented 48-hour automated inventory reservation hold expirations and multi-role RBAC.'
+        'Architected a 100% offline Dual-Head MS-TCN + 2-Layer Bi-GRU + CTC model quantized to 3.08 MB QUInt8 ONNX (0.89% WER · 96.7% sentence accuracy · 1.62 ms CPU latency).',
+        'Engineered a 60 FPS female 3D AI interpreter GLB with 113 baked animation clips, One-Euro smooth arm IK, and 52 ARKit facial NMM blendshapes.',
+        'Built an Airplane-Mode PWA (77.62 MB) with Phone Eco Mode (18 FPS / 320p), 180° counter split-screen, and 2-second IndexedDB custom sign teaching.'
       ]
     },
     {

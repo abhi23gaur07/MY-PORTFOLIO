@@ -58,7 +58,7 @@ export default function HowITurnIdeas() {
       bullets: [
         "Establishing low-overhead communication via lightweight MQTT publish/subscribe and secure REST endpoints.",
         "Developing offline-to-online buffering queues to ensure zero data loss during network blackouts (as built in Delta Neurons).",
-        "Configuring automated event dispatchers, including WhatsApp API and email alert pipelines (as built in The Smart Library).",
+        "Building resilient offline-first edge PWAs with quantized ONNX inference and IndexedDB caching (as engineered in Social Ears for zero-internet public counters).",
         "Field stress testing under vibration, temperature, and electrical surges prior to permanent enclosure assembly."
       ]
     }

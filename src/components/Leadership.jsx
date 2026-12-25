@@ -3,7 +3,7 @@ import {
   Users, 
   Compass, 
   CheckCircle, 
-  BookOpen, 
+  Ear, 
   Brain, 
   Droplets,
   Home,
@@ -25,8 +25,8 @@ export default function Leadership() {
         return <Droplets className="w-6 h-6 text-blue-600 dark:text-cyan-400" />;
       case 'lead-nexus-nurture':
         return <Home className="w-6 h-6 text-blue-600 dark:text-cyan-400" />;
-      case 'lead-smart-library':
-        return <BookOpen className="w-6 h-6 text-blue-600 dark:text-cyan-400" />;
+      case 'lead-social-ears':
+        return <Ear className="w-6 h-6 text-teal-600 dark:text-teal-400" />;
       case 'lead-delta-neurons':
       default:
         return <Brain className="w-6 h-6 text-blue-600 dark:text-cyan-400" />;
@@ -50,7 +50,7 @@ export default function Leadership() {
               </span>
             </h2>
             <p className="text-slate-600 dark:text-neutral-300 text-base sm:text-lg leading-relaxed">
-              Leading multidisciplinary initiatives across smart water infrastructure, 3D smart living automation, campus software, and cognitive healthcare from initial system design to field-tested execution.
+              Leading multidisciplinary initiatives across smart water infrastructure, 3D smart living automation, offline edge-AI sign language accessibility, and cognitive healthcare from initial system design to field-tested execution.
             </p>
           </div>
         </ScrollReveal>

@@ -73,7 +73,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#works" className="text-slate-600 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">
-                  The Smart Library 📚 · Automated Campus WhatsApp Platform
+                  Social Ears 🤟 · Two-Way Offline ISL ↔ 3D AI Avatar
                 </a>
               </li>
               <li>

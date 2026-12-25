@@ -53,20 +53,20 @@ export default function DoorsSection() {
     },
     {
       id: 2,
-      slug: 'smart-library',
-      plate: 'SMART LIBRARY',
-      title: 'The Smart Library 📚',
-      subtitle: 'Automated Campus Circulation & WhatsApp Engine',
-      color: '#213a2d', // Forest Sage
-      colorDark: '#14251c',
-      accent: '#10b981',
+      slug: 'social-ears',
+      plate: 'SOCIAL EARS',
+      title: 'Social Ears 🤟',
+      subtitle: 'Two-Way Offline ISL ↔ Speech & 3D AI Avatar',
+      color: '#0f3d3e', // Deep Studio Teal (matches 3D ISL interpreter)
+      colorDark: '#0a292a',
+      accent: '#14b8a6',
       bullets: [
-        'Multi-Channel Automated WhatsApp Reminder Engine',
-        'High-Performance SQLite WAL Architecture (<50ms)',
-        '48-Hour Automated Inventory Hold Expirations',
-        'Zero Physical RFID Bloat · Pure High-Concurrency Software'
+        'Dual-Head MS-TCN + Bi-GRU + CTC (3.08 MB ONNX · 1.62 ms)',
+        '0.89% WER · 96.7% Sent Acc · 99.7% Modality Accuracy',
+        'Female 3D AI Avatar (113 Baked Clips + 52 ARKit NMMs)',
+        '100% Offline Airplane-Mode PWA · Phone Eco Mode (18 FPS)'
       ],
-      projectData: projects.find((p) => p.id === 'smart-library') || projects[2]
+      projectData: projects.find((p) => p.id === 'social-ears') || projects[2]
     },
     {
       id: 3,
@@ -212,7 +212,7 @@ export default function DoorsSection() {
                     {activeDoor.title}
                   </h3>
                   <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-100 dark:bg-cyan-950/60 text-blue-800 dark:text-cyan-300 border border-blue-200 dark:border-cyan-800">
-                    2026 · Lead & Project Head (Present)
+                    {activeDoor.projectData?.year || '2026'} · {activeDoor.projectData?.role || 'Lead & Project Head (Present)'}
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-300 font-medium">
